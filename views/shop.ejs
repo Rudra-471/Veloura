@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Shop | Scatch</title>
+    <style>
+        body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-950">
+    <header class="border-b border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+            <a href="/" class="text-2xl font-black">Scatch</a>
+            <nav class="flex items-center gap-3">
+                <a href="/products" class="rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800">Browse Products</a>
+                <a href="/cart" class="rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold hover:border-slate-950">Cart</a>
+                <form action="/users/logout" method="POST">
+                    <button class="rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold hover:border-slate-950">Logout</button>
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-5 py-10 lg:px-8">
+        <section class="mb-8 rounded-[2rem] bg-slate-950 p-8 text-white">
+            <p class="text-sm font-bold uppercase tracking-[0.2em] text-indigo-300">Shop</p>
+            <h1 class="mt-2 text-4xl font-black">Welcome, <%= user && user.fullname ? user.fullname : 'customer' %></h1>
+            <p class="mt-3 max-w-2xl text-slate-300">This page uses the same product-card system as the storefront. The primary shop experience is available at /products.</p>
+        </section>
+
+        <section class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <% products.forEach(function(product){ 
+                const price = Number(product.price) || 0;
+                const discount = Number(product.discount) || 0;
+                const finalPrice = Math.max(price - (price * discount / 100), 0);
+            %>
+                <article class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                    <div class="aspect-[4/3] bg-slate-100">
+                        <% if(product.image){ %>
+                            <img src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>" class="h-full w-full object-cover">
+                        <% } else { %>
+                            <div class="flex h-full w-full items-center justify-center text-sm font-bold text-slate-400">No Image</div>
+                        <% } %>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400"><%= product.category %></p>
+                        <h2 class="mt-1 text-xl font-black"><%= product.name %></h2>
+                        <div class="mt-4 flex items-end justify-between">
+                            <p class="text-2xl font-black">₹ <%= finalPrice.toFixed(0) %></p>
+                            <span class="<%= product.stock > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700' %> rounded-full px-3 py-1 text-xs font-bold">
+                                <%= product.stock > 0 ? 'In stock' : 'Out of stock' %>
+                            </span>
+                        </div>
+                        <div class="mt-5 grid grid-cols-2 gap-3">
+                            <form action="/cart/add/<%= product._id %>" method="POST">
+                                <input type="hidden" name="redirectTo" value="/cart">
+                                <button class="w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm font-black hover:border-slate-950">Add to Cart</button>
+                            </form>
+                            <a href="/products/buy/<%= product._id %>" class="rounded-2xl bg-slate-950 px-4 py-3 text-center text-sm font-black text-white hover:bg-slate-800">Buy Now</a>
+                        </div>
+                    </div>
+                </article>
+            <% }) %>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title> Veloura | Premium Bags</title>
+    <style>
+        body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-950">
+    <div class="fixed top-5 right-5 z-50 w-[calc(100%-2.5rem)] max-w-md space-y-3">
+        <% if(locals.success && locals.success.length){ %>
+            <div class="rounded-2xl border border-emerald-200 bg-white px-5 py-4 text-sm font-semibold text-emerald-800 shadow-2xl"><%= locals.success[0] %></div>
+        <% } %>
+        <% if(locals.error && locals.error.length){ %>
+            <div class="rounded-2xl border border-red-200 bg-white px-5 py-4 text-sm font-semibold text-red-800 shadow-2xl"><%= locals.error[0] %></div>
+        <% } %>
+    </div>
+
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+            <a href="/" class="text-2xl font-black tracking-tight"> Veloura</a>
+            <nav class="flex items-center gap-3">
+                <a href="/products" class="hidden text-sm font-bold text-slate-600 hover:text-slate-950 sm:inline">Shop</a>
+                <a href="/users/login" class="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold shadow-sm hover:border-slate-400">Login</a>
+                <a href="/users/register" class="rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="mx-auto max-w-7xl px-5 py-10 lg:px-8">
+            <div class="overflow-hidden rounded-[2rem] bg-slate-950 text-white">
+                <div class="grid gap-10 p-7 sm:p-10 lg:grid-cols-[1.1fr_.9fr] lg:p-14">
+                    <div class="flex flex-col justify-center">
+                        <p class="text-sm font-bold uppercase tracking-[0.22em] text-indigo-300">Premium everyday carry</p>
+                        <h1 class="mt-4 max-w-3xl text-4xl font-black tracking-tight sm:text-6xl">Bags that look sharp from commute to weekend.</h1>
+                        <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-300">Discover backpacks, handbags, wallets, travel bags, and work essentials curated for clean design and daily durability.</p>
+                        <div class="mt-8 flex flex-wrap gap-3">
+                            <a href="/products" class="rounded-full bg-white px-7 py-3 text-sm font-black text-slate-950 hover:bg-indigo-100">Shop Collection</a>
+                            <a href="/products?featured=true" class="rounded-full border border-white/20 px-7 py-3 text-sm font-black text-white hover:bg-white/10">Featured Picks</a>
+                        </div>
+                        <div class="mt-10 grid max-w-xl grid-cols-3 gap-4 text-center">
+                            <div class="rounded-3xl bg-white/10 p-5">
+                                <p class="text-3xl font-black">15K+</p>
+                                <p class="mt-1 text-xs uppercase tracking-wider text-slate-300">Customers</p>
+                            </div>
+                            <div class="rounded-3xl bg-white/10 p-5">
+                                <p class="text-3xl font-black">500+</p>
+                                <p class="mt-1 text-xs uppercase tracking-wider text-slate-300">Products</p>
+                            </div>
+                            <div class="rounded-3xl bg-white/10 p-5">
+                                <p class="text-3xl font-black">4.8</p>
+                                <p class="mt-1 text-xs uppercase tracking-wider text-slate-300">Rating</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="min-h-[360px] overflow-hidden rounded-[1.5rem] bg-slate-800">
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=1200&auto=format&fit=crop" alt="Premium leather bags" class="h-full w-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-5 py-8 lg:px-8">
+            <div class="grid gap-5 md:grid-cols-3">
+                <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-slate-400">Quality</p>
+                    <h2 class="mt-3 text-2xl font-black">Premium materials</h2>
+                    <p class="mt-3 leading-7 text-slate-600">Products are presented with clear stock, pricing, and discount states.</p>
+                </div>
+                <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-slate-400">Cart</p>
+                    <h2 class="mt-3 text-2xl font-black">Clean checkout demo</h2>
+                    <p class="mt-3 leading-7 text-slate-600">Add to cart, review totals, and place demo orders with shipping details.</p>
+                </div>
+                <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-slate-400">Admin</p>
+                    <h2 class="mt-3 text-2xl font-black">Owner dashboard</h2>
+                    <p class="mt-3 leading-7 text-slate-600">Owners can create products and review inventory, orders, and revenue.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+            <div class="mb-7 flex items-end justify-between gap-5">
+                <div>
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-slate-400">Collections</p>
+                    <h2 class="mt-2 text-3xl font-black">Shop by lifestyle</h2>
+                </div>
+                <a href="/products" class="rounded-full bg-slate-950 px-6 py-3 text-sm font-black text-white hover:bg-slate-800">View all</a>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <% [
+                    { title: "Backpacks", img: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=700&auto=format&fit=crop" },
+                    { title: "Handbags", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700&auto=format&fit=crop" },
+                    { title: "Travel Bags", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&auto=format&fit=crop" },
+                    { title: "Wallets", img: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=700&auto=format&fit=crop" }
+                ].forEach(function(item){ %>
+                    <a href="/products" class="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                            <img src="<%= item.img %>" alt="<%= item.title %>" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-xl font-black"><%= item.title %></h3>
+                            <p class="mt-1 text-sm text-slate-500">Explore collection</p>
+                        </div>
+                    </a>
+                <% }) %>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+            <p class="font-bold text-slate-950">Veloura</p>
+            <p>Premium e-commerce demo built with Express, EJS, MongoDB, and Tailwind.</p>
+        </div>
+    </footer>
+</body>
+</html>
