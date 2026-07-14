@@ -60,6 +60,8 @@ app.use("/products", productsRouter);
 app.use("/", indexRouter);
 app.use("/cart", cartRouter);
 
-app.listen(3000, () => {
-    dbgr("Server is running on http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on ${PORT}`);
 });
