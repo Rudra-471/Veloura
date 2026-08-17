@@ -3,9 +3,9 @@ const dbgr = require("debug")("development:mongoose");
 const config = require("config");
 
 mongoose
-.connect(`${config.get("MONGO_URI")}/scatch`)
+.connect(`${process.env.MONGO_URI || config.get("MONGO_URI")}/scatch`)
 .then(function(){
-    dbgr("Connected to MongoDB");
+    console.lo("Connected to MongoDB");
 })
 .catch(function(err){
     dbgr("Error connecting to MongoDB:", err);
